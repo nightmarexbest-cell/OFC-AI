@@ -1,7 +1,6 @@
-from flask import Flask, render_template, request, jsonify, redirect, url_for
+from flask import Flask, render_template, request, jsonify, redirect
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager, UserMixin, login_user, login_required, logout_user, current_user
-import requests
 import uuid
 
 app = Flask(__name__)
@@ -27,21 +26,12 @@ def load_user(user_id):
     return User.query.get(user_id)
 
 # -------------------
-# AI (Ollama)
-# -------------------
+# ✅ SAFE AI (works online)
 def ask_ai(message):
-    r = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "llama3",
-            "prompt": message,
-            "stream": False
-        }
-    )
-    return r.json().get("response", "")
+    return "OFC AI is live 🎉 (real AI coming next)"
 
 # -------------------
-# AUTH PAGES
+# AUTH
 # -------------------
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -68,7 +58,7 @@ def logout():
     return redirect("/login")
 
 # -------------------
-# MAIN APP
+# MAIN
 # -------------------
 @app.route("/")
 @login_required
